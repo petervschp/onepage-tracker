@@ -81,6 +81,12 @@
     .small{font-size:12px}
     .table-scroll{max-height:55vh;overflow:auto;border:1px solid var(--ring);border-radius:12px}
     .k{font-variant-numeric:tabular-nums}
+    @media (max-width: 640px){
+  .table-scroll{max-height: unset; overflow-x: auto;}
+  th, td { padding: 10px 6px; }
+  input[type="number"]{ width: 80px; padding: 10px; }
+  .nowrap{ white-space: normal; }
+}
   </style>
 </head>
 <body>
