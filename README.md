@@ -1,28 +1,48 @@
-# OnePager Tracker – 4F (PWA)
+# OnePager Tracker (mobile-first PWA)
 
-PWA na správu, kto odovzdal ktorý **one‑pager** a kto už z ktorých tém **odpovedal ústne**. Dáta sú uložené **lokálne** v `localStorage` (bez servera).
+PWA na správu one-pagerov a ústnych odpovedí s dôrazom na mobilné používanie.
 
-## Funkcie
-- správa **žiakov** a **tém** (predloha 15 tém je na jedno kliknutie),
-- **matica hodnotení**: pre každého žiaka a tému zadáš percentá pre *One-pager* aj *Ústnu*,
-- **dochádzka** (prítomní/neprítomní),
-- **férový výber** ďalších odpovedajúcich spomedzi prítomných (preferuje tých s najnižším počtom ústnych),
-- **export/import JSON** (záloha/presun medzi zariadeniami),
-- **PWA** – funguje offline, inštalovateľná na plochu.
+## Nový UX
+- prepínanie **Podľa žiaka / Podľa témy**,
+- dva dropdowny na výber žiaka a témy,
+- editácia percent za **One-pager** a **Ústnu** v kartách,
+- **timestamp** poslednej zmeny pri každej dvojici hodnôt,
+- **log zmien** s filtrami podľa žiaka a témy, zoskupený podľa dátumu,
+- dochádzka a spravodlivý návrh ďalších odpovedajúcich.
 
-## Ako spustiť
-1. Rozbaľ tento adresár alebo ho naservuj cez ľubovoľný statický server (napr. VS Code Live Server, `python -m http.server`…).
-2. Otvor `index.html`. Pri hostingu na GitHub Pages sa PWA nainštaluje aj s cache.
+## Dáta
+Aplikácia používa `localStorage` a export/import JSON.
 
-## Publikovanie na GitHub Pages
-1. Vytvor repozitár, napr. `onepager-tracker`.
-2. Nahraj všetky súbory z tohto balíka do vetvy `main` (koreň repozitára).
-3. V repo: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, Branch: `main` / root.
-4. Po chvíli aplikácia pobeží na URL GitHub Pages.
+## GitHub Pages
+Nahraj obsah repozitára do vetvy `main` a v Settings → Pages nastav deploy z vetvy `main` / root.
 
-## Údaje a súkromie
-- Všetky dáta ostávajú v prehliadači v `localStorage`.
-- Export/Import umožňuje preniesť dáta medzi počítačmi ručne.
 
-## Licencia
-MIT
+## Zmeny v mobile-first verzii
+- sekcie **Dochádzka a spravodlivé odpovedanie** a **Hodnotenia** majú ovládacie prvky priamo vo svojich moduloch,
+- modul **Rýchle filtre a editácia** bol odstránený,
+- všetky hlavné moduly sú **zbaliteľné/rozbaliteľné** kliknutím na nadpis,
+- hodnotenia sa upravujú v sekcii **Hodnotenia** cez dropdown **Zobrazenie** + výber žiaka alebo témy,
+- log zmien obsahuje timestampy a filtre podľa žiaka a témy.
+
+
+## Workflow tém vo verzii v3
+- každá dvojica **žiak × téma** má timestampy:
+  - `assignedAt`
+  - `submittedAt`
+  - `submitEvaluatedAt`
+  - `oralEvaluatedAt`
+- po vyplnení `submittedAt` sa téma už **neponúka na ďalšie pridelenie**
+- tlačidlo **Prideliť témy prítomným** pridelí témy prítomným žiakom tak, aby sa v rámci jedného dňa neopakovali, ak je to možné
+- loguje sa:
+  - pridelenie témy
+  - odovzdanie one-pagera
+  - zrušenie odovzdania
+  - zmena hodnotenia
+
+
+## UX verzia v4
+- dashboard s akčnými počtami
+- sekcia Práca ako prepínateľný zoznam Podľa žiaka / Podľa témy
+- detail sa otvára v samostatnom paneli (drawer / sheet)
+- detail zoskupuje položky podľa stavu
+- zachované: dochádzka, prideľovanie tém, log zmien

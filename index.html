@@ -3,444 +3,222 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>OnePager Tracker – 4F</title>
+  <title>OnePager Tracker</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1877f2"/>
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="description" content="PWA na správu one-pagerov a ústnych odpovedí (DGT, 4F).">
+  <meta name="description" content="PWA na správu one-pagerov a ústnych odpovedí (DGT).">
   <style>
-    :root{
-      --bg:#0f172a; /* slate-900 */
-      --card:#111827ee; /* gray-900 */
-      --muted:#94a3b8; /* slate-400 */
-      --fg:#e5e7eb; /* gray-200 */
-      --acc:#1877f2;
-      --ok:#16a34a;
-      --warn:#eab308;
-      --bad:#dc2626;
-      --ring:#334155;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji","Segoe UI Emoji";
-      background: radial-gradient(1000px 600px at 20% -10%, #1e293b, transparent),
-                  radial-gradient(1000px 600px at 120% -10%, #0b3a77, transparent),
-                  var(--bg);
-      color:var(--fg);
-      padding:16px;
-    }
-    .wrap{max-width:1100px;margin:0 auto;display:grid;gap:16px}
-    header{display:flex;gap:12px;align-items:center;justify-content:space-between}
-    h1{margin:0;font-size:clamp(22px,3vw,28px)}
-    .card{
-      background:var(--card);
-      border:1px solid var(--ring);
-      border-radius:16px;
-      padding:16px;
-      box-shadow:0 10px 25px rgba(0,0,0,.25);
-    }
-    .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-    .row > * {flex: none}
-    input[type="text"], input[type="number"], select, textarea{
-      background:#0b1220;
-      color:var(--fg);
-      border:1px solid var(--ring);
-      border-radius:10px;
-      padding:8px 10px;
-      min-width:120px;
-      outline:none;
-    }
-    textarea{min-height:90px;width:100%}
-    button{
-      background:linear-gradient(180deg,#1d4ed8,#0b3a77);
-      color:white;border:0;border-radius:12px;padding:10px 14px;
-      cursor:pointer; transition: transform .05s ease;
-    }
-    button:active{transform:translateY(1px)}
-    button.ghost{background:#0b1220}
-    table{width:100%;border-collapse:collapse;margin-top:8px}
-    th,td{padding:8px;border-bottom:1px solid #22304a}
-    th{position:sticky;top:0;background:#0b1220}
-    .grid{display:grid;grid-template-columns:1fr;gap:16px}
-    @media (min-width:900px){ .grid{grid-template-columns:1fr 1fr} }
-    .badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#0b1220;border:1px solid var(--ring);color:var(--muted);font-size:12px}
-    .muted{color:var(--muted)}
-    .spacer{height:8px}
-    .right{float:right}
-    .pill{padding:3px 8px;border-radius:999px;border:1px solid var(--ring)}
-    .toggle{display:inline-flex;align-items:center;gap:8px}
-    .present{accent-color:var(--ok)}
-    .red{color:#fecaca}
-    .green{color:#bbf7d0}
-    .linkish{color:#93c5fd;text-decoration:underline;cursor:pointer}
-    .footer{opacity:.7;font-size:12px}
-    .nowrap{white-space:nowrap}
-    .small{font-size:12px}
-    .table-scroll{max-height:55vh;overflow:auto;border:1px solid var(--ring);border-radius:12px}
-    .k{font-variant-numeric:tabular-nums}
-    @media (max-width: 640px){
-  .table-scroll{max-height: unset; overflow-x: auto;}
-  th, td { padding: 10px 6px; }
-  input[type="number"]{ width: 80px; padding: 10px; }
-  .nowrap{ white-space: normal; }
-}
+    :root{--bg:#0f172a;--card:#111827ee;--card2:#0b1220;--muted:#94a3b8;--fg:#e5e7eb;--ring:#334155;--acc:#2563eb;--warn:#d97706;--ok:#16a34a;--danger:#dc2626}
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:radial-gradient(1000px 600px at 20% -10%, #1e293b, transparent),radial-gradient(1000px 600px at 120% -10%, #0b3a77, transparent),var(--bg);padding:14px}
+    .app{max-width:980px;margin:0 auto;display:grid;gap:14px}
+    header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+    h1,h2,h3{margin:0} h1{font-size:clamp(22px,4vw,30px)}
+    .muted{color:var(--muted)} .small{font-size:12px}
+    .top-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.25);padding:14px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+    .grid{display:grid;gap:10px} .grid.kpi{grid-template-columns:repeat(2,1fr)} @media (min-width:760px){.grid.kpi{grid-template-columns:repeat(5,1fr)} .grid.two{grid-template-columns:1fr 1fr}}
+    .kpi-card,.list-card,.tile{background:var(--card2);border:1px solid var(--ring);border-radius:16px;padding:12px}
+    .kpi-number{font-size:28px;font-weight:800;line-height:1.1}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{background:#0b1220;border:1px solid var(--ring);border-radius:999px;padding:8px 12px;cursor:pointer;color:var(--fg)} .tab.active{background:#172554;border-color:#2563eb}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center} .stack{display:grid;gap:10px}
+    .summary-card{display:grid;gap:10px;cursor:pointer} .summary-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .badges{display:flex;gap:8px;flex-wrap:wrap} .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#0b1220;border:1px solid var(--ring);color:var(--muted);font-size:12px}
+    .status{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid transparent}
+    .st-none{background:#111827;border-color:#374151;color:#cbd5e1}.st-assigned{background:#172554;border-color:#2563eb;color:#bfdbfe}.st-pending{background:#451a03;border-color:#f59e0b;color:#fde68a}.st-graded{background:#052e16;border-color:#16a34a;color:#bbf7d0}.st-done{background:#14532d;border-color:#22c55e;color:#dcfce7}
+    input[type="text"],input[type="number"],select{width:100%;background:#0b1220;color:var(--fg);border:1px solid var(--ring);border-radius:12px;padding:11px 12px;outline:none;min-height:44px}
+    button{background:linear-gradient(180deg,#1d4ed8,#0b3a77);color:#fff;border:0;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer}
+    button.ghost{background:#0b1220;border:1px solid var(--ring)} button.warn{background:linear-gradient(180deg,#d97706,#92400e)} button.danger{background:linear-gradient(180deg,#b91c1c,#7f1d1d)}
+    .detail-overlay{position:fixed;inset:0;background:rgba(2,6,23,.62);display:none;align-items:flex-end;z-index:50}
+    .detail-overlay.open{display:flex}
+    .detail-sheet{width:100%;max-height:88vh;overflow:auto;background:#0b1220;border-top-left-radius:22px;border-top-right-radius:22px;border:1px solid var(--ring);padding:16px;box-shadow:0 -10px 25px rgba(0,0,0,.35)}
+    @media (min-width:900px){.detail-overlay{align-items:center;justify-content:center}.detail-sheet{max-width:900px;max-height:88vh;border-radius:22px}}
+    .sheet-sticky{position:sticky;top:-16px;background:#0b1220;padding-bottom:10px;z-index:2}
+    .group{margin-top:14px} .group h3{margin-bottom:8px;font-size:16px}
+    .item{display:grid;gap:10px;padding:12px;border:1px solid var(--ring);border-radius:16px;background:#111827;margin-bottom:10px}
+    .item-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start} .item-grid{display:grid;gap:10px} @media (min-width:760px){.item-grid{grid-template-columns:1fr 1fr}}
+    .label{display:grid;gap:6px} .attendance-row,.setup-row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #22304a} .attendance-row:last-child,.setup-row:last-child,.log-item:last-child{border-bottom:0}
+    .log-day{margin-top:14px;padding-top:10px;border-top:1px solid #22304a} .log-item{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid #22304a} .footer{opacity:.8;font-size:12px}.right{margin-left:auto}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>OnePager Tracker – 4F</h1>
-      <div class="row">
-        <button id="btnExport">Export JSON</button>
-        <label class="linkish">
-          Import JSON
-          <input id="fileImport" type="file" accept=".json" style="display:none">
-        </label>
-        <button id="btnReset" class="ghost">Vyčistiť dáta</button>
-      </div>
-    </header>
-
-    <div class="grid">
-      <section class="card">
-        <h2>1) Zostava triedy a témy</h2>
-        <div class="row">
-          <input id="studentName" type="text" placeholder="Meno žiaka (Enter pridá)">
-          <button id="addStudent">Pridať žiaka</button>
-          <button id="clearStudents" class="ghost">Vymazať všetkých</button>
-        </div>
-        <div class="spacer"></div>
-        <div class="row">
-          <input id="topicName" type="text" style="min-width:240px" placeholder="Téma (napr. 1. Údajové typy…)">
-          <button id="addTopic">Pridať tému</button>
-          <button id="seedTopics" class="ghost">Nahrať 15 tém (predloha)</button>
-          <button id="clearTopics" class="ghost">Vymazať témy</button>
-        </div>
-        <div class="spacer"></div>
-        <div class="row small">
-          <span class="badge">Žiakov: <span id="countStudents">0</span></span>
-          <span class="badge">Tém: <span id="countTopics">0</span></span>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>2) Dochádzka & férový výber odpovedajúcich</h2>
-        <div id="presentList" class="table-scroll"></div>
-        <div class="spacer"></div>
-        <div class="row">
-          <label>Koľko odpovedajúcich navrhnúť?
-            <input id="numSuggest" type="number" min="1" value="3" style="width:70px">
-          </label>
-          <button id="btnSuggest">Navrhnúť odpovede</button>
-          <div id="suggestOut" class="small muted"></div>
-        </div>
-        <p class="small muted">Algoritmus: vyberá z prítomných tých s <b>najnižším počtom ústnych</b> (tiež berie do úvahy posledné odpovedanie, aby sa ľudia nestriedali stále tí istí). Náhodný rozstrel pri rovnosti.</p>
-      </section>
+<div class="app">
+  <header>
+    <div>
+      <h1>OnePager Tracker</h1>
+      <div class="small muted">Dashboard + pracovné zoznamy + detail panel</div>
     </div>
+    <div class="top-actions">
+      <button id="btnExport">Export JSON</button>
+      <label class="ghost" style="display:inline-flex;align-items:center;justify-content:center;padding:11px 14px;border-radius:12px;cursor:pointer;background:#0b1220;border:1px solid var(--ring);min-height:44px;">
+        Import JSON
+        <input id="fileImport" type="file" accept=".json" style="display:none">
+      </label>
+      <button id="btnReset" class="ghost">Vyčistiť dáta</button>
+      <button id="installBtn" class="ghost" style="display:none">Inštalovať</button>
+    </div>
+  </header>
 
-    <section class="card">
-      <h2>3) Matica hodnotení (One-pager % / Ústna %)</h2>
-      <p class="small muted">Klikni do bunky a zadaj percentá 0–100. Uložia sa automaticky do <code>localStorage</code>.</p>
-      <div id="matrix" class="table-scroll"></div>
-    </section>
+  <section class="card">
+    <div class="section-head"><h2>Prehľad dňa</h2><div class="small muted">To najdôležitejšie na prvej obrazovke</div></div>
+    <div id="dashboardKpis" class="grid kpi"></div>
+  </section>
 
-    <section class="card">
-      <h2>4) Súhrny a prehľady</h2>
-      <div id="summary"></div>
-    </section>
+  <section class="card">
+    <div class="section-head">
+      <h2>Práca</h2>
+      <div class="tabs">
+        <button class="tab active" data-mode="student">Podľa žiaka</button>
+        <button class="tab" data-mode="topic">Podľa témy</button>
+      </div>
+    </div>
+    <div id="workSummary" class="small muted" style="margin-bottom:10px"></div>
+    <div id="workList" class="grid"></div>
+  </section>
 
-    <section class="footer">
-      <span class="muted">PWA • offline • lokálne uloženie • posledná zmena <span id="lastSaved" class="k"></span></span>
-      <span class="right muted"><span class="linkish" id="install">Inštalovať</span></span>
-    </section>
+  <section class="card">
+    <div class="section-head"><h2>Dochádzka a odpovedanie</h2><div class="small muted">Dnešná operatíva</div></div>
+    <div class="grid two">
+      <div class="tile"><div id="presentList"></div></div>
+      <div class="tile stack">
+        <label class="label"><span>Počet navrhovaných odpovedajúcich</span><input id="numSuggest" type="number" min="1" value="3" inputmode="numeric" pattern="[0-9]*"></label>
+        <div class="row"><button id="btnSuggest">Navrhnúť odpovedajúcich</button><button id="btnAssignToday" class="warn">Prideliť témy prítomným</button></div>
+        <div id="suggestOut" class="small muted"></div>
+        <div id="assignOut" class="small muted"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><h2>Log zmien</h2><div class="small muted">Filtrovanie podľa žiaka a témy</div></div>
+    <div class="grid two" style="margin-bottom:10px"><label class="label"><span>Žiak</span><select id="logStudentFilter"></select></label><label class="label"><span>Téma</span><select id="logTopicFilter"></select></label></div>
+    <div id="logContent"></div>
+  </section>
+
+  <section class="card">
+    <div class="section-head"><h2>Nastavenie triedy</h2><div class="small muted">Pridanie žiakov a tém</div></div>
+    <div class="grid two">
+      <div class="tile stack">
+        <div class="row"><input id="studentName" type="text" placeholder="Meno žiaka"><button id="addStudent">Pridať žiaka</button></div>
+        <div id="studentsList"></div>
+        <div class="row"><span class="badge">Žiakov: <span id="countStudents">0</span></span><button id="clearStudents" class="ghost">Vymazať všetkých</button></div>
+      </div>
+      <div class="tile stack">
+        <div class="row"><input id="topicName" type="text" placeholder="Názov témy"><button id="addTopic">Pridať tému</button></div>
+        <div id="topicsList"></div>
+        <div class="row"><span class="badge">Tém: <span id="countTopics">0</span></span><button id="seedTopics" class="ghost">Nahrať 15 tém</button><button id="clearTopics" class="ghost">Vymazať témy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="footer"><span class="muted">Posledná zmena: <span id="lastSaved">—</span></span></section>
+</div>
+
+<div id="detailOverlay" class="detail-overlay">
+  <div class="detail-sheet">
+    <div class="sheet-sticky">
+      <div class="section-head">
+        <div><h2 id="detailTitle">Detail</h2><div id="detailSubtitle" class="small muted"></div></div>
+        <button id="closeDetail" class="ghost">Zavrieť</button>
+      </div>
+      <div id="detailTopActions" class="row"></div>
+    </div>
+    <div id="detailBody"></div>
   </div>
+</div>
 
 <script>
-// --- State ---
-const LS_KEY = "onepager-tracker-v1";
-let state = {
-  students: [], // [{id,name,present:true,lastOral:timestamp, oralCount:0, submitCount:0}]
-  topics: [],   // [{id,title}]
-  grades: {}    // grades[studentId][topicId] = {submit:number|null, oral:number|null}
-};
+const LS_KEY = "onepager-tracker-v4";
 let deferredPrompt = null;
-
+let state = {students:[],topics:[],grades:{},logs:[],ui:{mode:"student",detail:{type:null,id:null},logStudentFilter:"all",logTopicFilter:"all"}};
 function uid(){ return Math.random().toString(36).slice(2,10); }
 function nowISO(){ return new Date().toISOString(); }
-
-function save(){
-  localStorage.setItem(LS_KEY, JSON.stringify(state));
-  document.getElementById('lastSaved').textContent = new Date().toLocaleString();
-  render();
-}
-function load(){
-  const raw = localStorage.getItem(LS_KEY);
-  if(raw){
-    try{ state = JSON.parse(raw); } catch(e){ console.error(e); }
+function fmtDateTime(iso){ return iso ? new Date(iso).toLocaleString() : "—"; }
+function fmtDate(iso){ return new Date(iso).toLocaleDateString(); }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function defaultCell(){ return {submit:null,oral:null,submitUpdatedAt:null,oralUpdatedAt:null,assignedAt:null,submittedAt:null,submitEvaluatedAt:null,oralEvaluatedAt:null}; }
+function deriveStatus(c){ if(c.submittedAt && typeof c.submit==='number' && typeof c.oral==='number') return 'done'; if(c.submittedAt && typeof c.submit==='number') return 'graded'; if(c.submittedAt) return 'pending'; if(c.assignedAt) return 'assigned'; return 'none'; }
+function statusLabel(st){ return {none:'Nepridelená',assigned:'Pridelená',pending:'Čaká na vyhodnotenie',graded:'OP vyhodnotený',done:'Ukončená'}[st] || st; }
+function load(){ const raw = localStorage.getItem(LS_KEY); if(raw){ try{ const parsed = JSON.parse(raw); state = {...state, ...parsed}; state.ui = {...state.ui, ...(parsed.ui||{})}; if(!state.ui.detail) state.ui.detail = {type:null,id:null}; }catch(e){ console.error(e); } } }
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); render(); }
+function ensureGrades(){ for(const s of state.students){ if(!state.grades[s.id]) state.grades[s.id] = {}; for(const t of state.topics){ state.grades[s.id][t.id] = {...defaultCell(), ...(state.grades[s.id][t.id]||{})}; } } }
+function addLog(entry){ state.logs.unshift({...entry, id:uid(), at:entry.at || nowISO()}); }
+function updateCounts(){ for(const s of state.students){ let oralCount=0, submitCount=0, doneCount=0, assignedCount=0, pendingCount=0; const g = state.grades[s.id]||{}; for(const t of state.topics){ const c = g[t.id]; if(!c) continue; const st = deriveStatus(c); if(typeof c.oral === 'number') oralCount++; if(c.submittedAt) submitCount++; if(st==='done') doneCount++; if(st==='assigned') assignedCount++; if(st==='pending') pendingCount++; } s.oralCount=oralCount; s.submitCount=submitCount; s.doneCount=doneCount; s.assignedCount=assignedCount; s.pendingCount=pendingCount; } }
+function seedTopics(){ if(state.topics.length) return; ["1. Údajové typy v Pythone","2. Textová komunikácia (input/print)","3. Premenné a operátory","4. Vetvenie programu","5. Cykly (for/while)","6. Postupnosti a iterácia","7. Funkcie v Pythone","8. Knižnice a moduly","9. Textový súbor","10. JSON v Pythone","11. HTML a CSS","12. DOM v Brythone","13. Udalosti vo webovej aplikácii","14. Ukladanie dát a offline režim","15. PWA a architektúra"].forEach(title => state.topics.push({id:uid(), title})); }
+function addStudent(name){ state.students.push({id:uid(), name:name.trim(), present:true, lastOral:null, oralCount:0, submitCount:0, doneCount:0, assignedCount:0, pendingCount:0}); }
+function addTopic(title){ state.topics.push({id:uid(), title:title.trim()}); }
+function clearStudents(){ state.students=[]; state.grades={}; }
+function clearTopics(){ state.topics=[]; state.grades={}; }
+function studentName(id){ return state.students.find(s=>s.id===id)?.name || "—"; }
+function topicTitle(id){ return state.topics.find(t=>t.id===id)?.title || "—"; }
+function assignTopic(sid, tid){ ensureGrades(); const c = state.grades[sid][tid]; if(c.submittedAt) return false; if(!c.assignedAt){ c.assignedAt = nowISO(); addLog({type:'assign', studentId:sid, topicId:tid, detail:'Téma pridelená'}); return true; } return false; }
+function markSubmitted(sid, tid){ const c = state.grades[sid][tid]; if(!c.assignedAt) c.assignedAt = nowISO(); if(!c.submittedAt){ c.submittedAt = nowISO(); addLog({type:'submit', studentId:sid, topicId:tid, detail:'One-pager odovzdaný'}); } }
+function clearSubmitted(sid, tid){ const c = state.grades[sid][tid]; if(c.submittedAt){ c.submittedAt = null; addLog({type:'unsubmit', studentId:sid, topicId:tid, detail:'Odovzdanie zrušené'}); } }
+function setGrade(sid, tid, type, rawVal){ ensureGrades(); const c = state.grades[sid][tid]; const oldVal = c[type]; const val = rawVal === "" || rawVal === null ? null : Math.max(0, Math.min(100, parseInt(rawVal,10))); if(oldVal === val) return; if(!c.assignedAt) c.assignedAt = nowISO(); if(type === 'submit' && val !== null && !c.submittedAt) c.submittedAt = nowISO(); c[type] = val; const ts = nowISO(); c[type + 'UpdatedAt'] = ts; c[type + 'EvaluatedAt'] = val !== null ? ts : null; if(type === 'oral' && val !== null){ const s = state.students.find(x=>x.id===sid); if(s) s.lastOral = ts; } addLog({type:'grade', studentId:sid, topicId:tid, field:type, detail:(type === 'submit' ? 'One-pager' : 'Ústna') + ' z ' + (oldVal ?? '—') + ' na ' + (val ?? '—')}); save(); }
+function availableTopicsForStudent(sid){ return state.topics.filter(t => !state.grades[sid][t.id].submittedAt); }
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function assignTopicsToPresent(){ ensureGrades(); const present = state.students.filter(s=>s.present); const usedToday = new Set(); const results = []; const ordered = shuffle([...present]).sort((a,b)=> a.doneCount - b.doneCount || a.submitCount - b.submitCount || a.name.localeCompare(b.name)); for(const s of ordered){ const candidates = availableTopicsForStudent(s.id); if(!candidates.length){ results.push({student:s.name, topic:null, note:'Všetko už odovzdané'}); continue; } const unique = candidates.filter(t => !usedToday.has(t.id)); const chosen = shuffle(unique.length ? unique : candidates)[0]; if(chosen){ assignTopic(s.id, chosen.id); usedToday.add(chosen.id); results.push({student:s.name, topic:chosen.title, note:unique.length ? 'unikátna dnes' : 'opakovaná dnes'}); } } save(); return results; }
+function suggestNext(k){ const present = state.students.filter(s=>s.present); return [...present].sort((a,b)=> (a.oralCount||0) - (b.oralCount||0) || ((a.lastOral || '').localeCompare(b.lastOral || '')) || a.name.localeCompare(b.name)).slice(0,k); }
+function summaryCounts(){ ensureGrades(); updateCounts(); const allCells=[]; state.students.forEach(s=>state.topics.forEach(t=>allCells.push(state.grades[s.id][t.id]))); return {pending:allCells.filter(c=>deriveStatus(c)==='pending').length,assigned:allCells.filter(c=>deriveStatus(c)==='assigned').length,graded:allCells.filter(c=>deriveStatus(c)==='graded').length,done:allCells.filter(c=>deriveStatus(c)==='done').length,present:state.students.filter(s=>s.present).length}; }
+function nextOpenTopicForStudent(sid){ const list = state.topics.filter(t => !state.grades[sid][t.id].submittedAt); return list[0]?.title || '—'; }
+function topicStats(tid){ const cells = state.students.map(s => state.grades[s.id][tid]); return {assigned:cells.filter(c=>deriveStatus(c)==='assigned').length,pending:cells.filter(c=>deriveStatus(c)==='pending').length,graded:cells.filter(c=>deriveStatus(c)==='graded').length,done:cells.filter(c=>deriveStatus(c)==='done').length}; }
+function openDetail(type, id){ state.ui.detail = {type,id}; renderDetail(); document.getElementById('detailOverlay').classList.add('open'); }
+function closeDetail(){ document.getElementById('detailOverlay').classList.remove('open'); }
+function groupEntriesByStatus(entries){ const groups = {pending:[], assigned:[], graded:[], done:[], none:[]}; entries.forEach(e => groups[e.status].push(e)); return groups; }
+function renderEntryCard(entry, contextType){ const title = contextType === 'student' ? entry.topicTitle : entry.studentName; const c = entry.cell; return `<div class="item"><div class="item-head"><div><div><b>${escapeHtml(title)}</b></div><div class="small muted">Pridelené: ${fmtDateTime(c.assignedAt)} • Odovzdané: ${fmtDateTime(c.submittedAt)}</div></div><span class="status st-${entry.status}">${statusLabel(entry.status)}</span></div><div class="row"><button class="ghost" data-assign="${entry.sid}|${entry.tid}">Prideliť</button><button class="ghost" data-submitmark="${entry.sid}|${entry.tid}">${c.submittedAt ? 'Zrušiť odovzdanie' : 'Označiť odovzdané'}</button></div><div class="item-grid"><label class="label"><span>One-pager %</span><input type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" value="${c.submit ?? ''}" data-grade="1" data-sid="${entry.sid}" data-tid="${entry.tid}" data-type="submit"><span class="small muted">Vyhodnotené: ${fmtDateTime(c.submitEvaluatedAt)}</span></label><label class="label"><span>Ústna odpoveď %</span><input type="number" min="0" max="100" step="1" inputmode="numeric" pattern="[0-9]*" value="${c.oral ?? ''}" data-grade="1" data-sid="${entry.sid}" data-tid="${entry.tid}" data-type="oral"><span class="small muted">Vyhodnotené: ${fmtDateTime(c.oralEvaluatedAt)}</span></label></div></div>`; }
+function bindDetailEvents(){ const box = document.getElementById('detailBody'); box.querySelectorAll('[data-grade]').forEach(inp => inp.onchange = ()=> setGrade(inp.dataset.sid, inp.dataset.tid, inp.dataset.type, inp.value)); box.querySelectorAll('[data-assign]').forEach(btn => btn.onclick = ()=>{ const [sid,tid] = btn.dataset.assign.split('|'); assignTopic(sid, tid); save(); renderDetail(); }); box.querySelectorAll('[data-submitmark]').forEach(btn => btn.onclick = ()=>{ const [sid,tid] = btn.dataset.submitmark.split('|'); const c = state.grades[sid][tid]; if(c.submittedAt) clearSubmitted(sid,tid); else markSubmitted(sid,tid); save(); renderDetail(); }); }
+function renderDetail(){ ensureGrades(); updateCounts(); const d = state.ui.detail || {type:null,id:null}; const body = document.getElementById('detailBody'); const title = document.getElementById('detailTitle'); const subtitle = document.getElementById('detailSubtitle'); const actions = document.getElementById('detailTopActions'); if(!d.type || !d.id){ body.innerHTML=''; title.textContent='Detail'; subtitle.textContent=''; actions.innerHTML=''; return; }
+  if(d.type === 'student'){
+    const s = state.students.find(x=>x.id===d.id); if(!s){ closeDetail(); return; }
+    title.textContent = s.name; subtitle.textContent = 'Detail žiaka';
+    actions.innerHTML = `<span class="badge">Pridelené: ${s.assignedCount||0}</span><span class="badge">Čaká: ${s.pendingCount||0}</span><span class="badge">Ukončené: ${s.doneCount||0}</span><button class="warn" id="assignNextForStudent">Prideliť ďalšiu tému</button>`;
+    const entries = state.topics.map(t => { const cell = state.grades[s.id][t.id]; return {sid:s.id, tid:t.id, topicTitle:t.title, cell, status:deriveStatus(cell)}; });
+    const groups = groupEntriesByStatus(entries);
+    body.innerHTML = ['pending','assigned','graded','done','none'].map(key => groups[key].length ? `<div class="group"><h3>${statusLabel(key)}</h3>${groups[key].map(e => renderEntryCard(e, 'student')).join('')}</div>` : '').join('');
+    document.getElementById('assignNextForStudent').onclick = ()=>{ const candidates = availableTopicsForStudent(s.id); if(candidates.length){ assignTopic(s.id, shuffle(candidates)[0].id); save(); renderDetail(); } };
+  } else {
+    const t = state.topics.find(x=>x.id===d.id); if(!t){ closeDetail(); return; }
+    const stats = topicStats(t.id); title.textContent = t.title; subtitle.textContent = 'Detail témy';
+    actions.innerHTML = `<span class="badge">Pridelené: ${stats.assigned}</span><span class="badge">Čaká: ${stats.pending}</span><span class="badge">Ukončené: ${stats.done}</span>`;
+    const entries = state.students.map(s => { const cell = state.grades[s.id][t.id]; return {sid:s.id, tid:t.id, studentName:s.name, cell, status:deriveStatus(cell)}; });
+    const groups = groupEntriesByStatus(entries);
+    body.innerHTML = ['pending','assigned','graded','done','none'].map(key => groups[key].length ? `<div class="group"><h3>${statusLabel(key)}</h3>${groups[key].map(e => renderEntryCard(e, 'topic')).join('')}</div>` : '').join('');
   }
+  bindDetailEvents();
 }
+function renderDashboard(){ const c = summaryCounts(); const kpis = [['Čaká na vyhodnotenie', c.pending],['Dnes pridelené / aktívne', c.assigned],['OP vyhodnotený', c.graded],['Ukončené', c.done],['Prítomní dnes', c.present]]; document.getElementById('dashboardKpis').innerHTML = kpis.map(([label,val]) => `<div class="kpi-card"><div class="small muted">${label}</div><div class="kpi-number">${val}</div></div>`).join(''); }
+function renderWork(){ const mode = state.ui.mode; document.querySelectorAll('.tab[data-mode]').forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode)); const list = document.getElementById('workList'); if(mode === 'student'){ document.getElementById('workSummary').textContent = 'Zoznam žiakov. Otvor detail a pracuj po skupinách podľa stavu tém.'; list.innerHTML = state.students.map(s => `<div class="summary-card list-card" data-open-detail data-type="student" data-id="${s.id}"><div class="summary-head"><div><div><b>${escapeHtml(s.name)}</b></div><div class="small muted">Najbližšia otvorená téma: ${escapeHtml(nextOpenTopicForStudent(s.id))}</div></div><span class="badge">${s.present ? 'Prítomný' : 'Neprítomný'}</span></div><div class="badges"><span class="badge">Pridelené: ${s.assignedCount||0}</span><span class="badge">Čaká: ${s.pendingCount||0}</span><span class="badge">Ukončené: ${s.doneCount||0}</span><span class="badge">Ústne: ${s.oralCount||0}</span></div></div>`).join(''); } else { document.getElementById('workSummary').textContent = 'Zoznam tém. Otvor detail a pracuj po skupinách podľa stavu žiakov.'; list.innerHTML = state.topics.map(t => { const st = topicStats(t.id); return `<div class="summary-card list-card" data-open-detail data-type="topic" data-id="${t.id}"><div class="summary-head"><div><div><b>${escapeHtml(t.title)}</b></div><div class="small muted">Prehľad stavu naprieč triedou</div></div></div><div class="badges"><span class="badge">Pridelené: ${st.assigned}</span><span class="badge">Čaká: ${st.pending}</span><span class="badge">OP vyhodnotený: ${st.graded}</span><span class="badge">Ukončené: ${st.done}</span></div></div>`; }).join(''); } document.querySelectorAll('[data-open-detail]').forEach(btn => btn.onclick = ()=> openDetail(btn.dataset.type, btn.dataset.id)); }
+function renderAttendance(){ const box = document.getElementById('presentList'); if(!state.students.length){ box.innerHTML = '<div class="muted small">Najprv pridaj žiakov.</div>'; return; } box.innerHTML = state.students.map(s => `<div class="attendance-row"><label class="row" style="flex:1"><input type="checkbox" ${s.present ? 'checked' : ''} data-present="${s.id}"><span><b>${escapeHtml(s.name)}</b></span></label><span class="badge">Čaká: ${s.pendingCount||0}</span><span class="badge">Ústne: ${s.oralCount||0}</span></div>`).join(''); box.querySelectorAll('[data-present]').forEach(el => el.onchange = ()=>{ const s = state.students.find(x=>x.id===el.dataset.present); if(s){ s.present = el.checked; save(); }}); }
+function renderLogFilters(){ document.getElementById('logStudentFilter').innerHTML = '<option value="all">Všetci žiaci</option>' + state.students.map(s=>`<option value="${s.id}">${escapeHtml(s.name)}</option>`).join(''); document.getElementById('logTopicFilter').innerHTML = '<option value="all">Všetky témy</option>' + state.topics.map(t=>`<option value="${t.id}">${escapeHtml(t.title)}</option>`).join(''); document.getElementById('logStudentFilter').value = state.ui.logStudentFilter || 'all'; document.getElementById('logTopicFilter').value = state.ui.logTopicFilter || 'all'; }
+function renderLogs(){ const box = document.getElementById('logContent'); let logs = [...state.logs]; if(state.ui.logStudentFilter !== 'all') logs = logs.filter(l => l.studentId === state.ui.logStudentFilter); if(state.ui.logTopicFilter !== 'all') logs = logs.filter(l => l.topicId === state.ui.logTopicFilter); if(!logs.length){ box.innerHTML = '<div class="muted small">Zatiaľ žiadne zaznamenané zmeny.</div>'; return; } const groups = {}; logs.forEach(l => { const d = fmtDate(l.at); if(!groups[d]) groups[d]=[]; groups[d].push(l); }); box.innerHTML = Object.entries(groups).map(([date,items]) => `<div class="log-day"><h3>${escapeHtml(date)}</h3>${items.map(l => `<div class="log-item"><div><b>${escapeHtml(studentName(l.studentId))}</b> • ${escapeHtml(topicTitle(l.topicId))}</div><div class="small muted">${escapeHtml(l.detail || l.type || '')}</div><div class="small muted">${fmtDateTime(l.at)}</div></div>`).join('')}</div>`).join(''); }
+function renderSetup(){ document.getElementById('countStudents').textContent = state.students.length; document.getElementById('countTopics').textContent = state.topics.length; document.getElementById('studentsList').innerHTML = state.students.length ? state.students.map(s => `<div class="setup-row"><div><b>${escapeHtml(s.name)}</b></div><button class="ghost" data-del-student="${s.id}">Zmazať</button></div>`).join('') : '<div class="muted small">Zatiaľ žiadni žiaci.</div>'; document.getElementById('topicsList').innerHTML = state.topics.length ? state.topics.map(t => `<div class="setup-row"><div><b>${escapeHtml(t.title)}</b></div><button class="ghost" data-del-topic="${t.id}">Zmazať</button></div>`).join('') : '<div class="muted small">Zatiaľ žiadne témy.</div>'; document.querySelectorAll('[data-del-student]').forEach(btn => btn.onclick = ()=>{ const sid = btn.dataset.delStudent; state.students = state.students.filter(s=>s.id!==sid); delete state.grades[sid]; state.logs = state.logs.filter(l=>l.studentId!==sid); save(); }); document.querySelectorAll('[data-del-topic]').forEach(btn => btn.onclick = ()=>{ const tid = btn.dataset.delTopic; state.topics = state.topics.filter(t=>t.id!==tid); Object.keys(state.grades).forEach(sid => delete state.grades[sid][tid]); state.logs = state.logs.filter(l=>l.topicId!==tid); save(); }); }
+function render(){ ensureGrades(); updateCounts(); renderDashboard(); renderWork(); renderAttendance(); renderLogFilters(); renderLogs(); renderSetup(); renderDetail(); document.getElementById('lastSaved').textContent = localStorage.getItem(LS_KEY) ? new Date().toLocaleString() : '—'; }
 
-function ensureGrades(){
-  for(const s of state.students){
-    if(!state.grades[s.id]) state.grades[s.id] = {};
-    for(const t of state.topics){
-      if(!state.grades[s.id][t.id]) state.grades[s.id][t.id] = {submit:null, oral:null};
-    }
-  }
-}
-
-function seedTopics(){
-  const titles = [
-    "1. Údajové typy v Pythone",
-    "2. Textová komunikácia (input/print)",
-    "3. Premenné a operátory",
-    "4. Vetvenie programu",
-    "5. Cykly (for/while)",
-    "6. Funkcie (parametre, návrat)",
-    "7. Knižnice a import",
-    "8. Reťazce (slicing)",
-    "9. Pole (list)",
-    "10. Textový súbor (open/read/write)",
-    "11. Natívne mobilné aplikácie",
-    "12. Webové mobilné aplikácie",
-    "13. Hybridné mobilné aplikácie",
-    "14. Proces vývoja (wireframe)",
-    "15. Architektúra Androidu + lifecycle"
-  ];
-  for(const ttl of titles){
-    state.topics.push({id:uid(), title:ttl});
-  }
-}
-
-function addStudent(name){
-  const s = {id:uid(), name:name.trim(), present:true, lastOral:null, oralCount:0, submitCount:0};
-  state.students.push(s);
-}
-function addTopic(title){
-  state.topics.push({id:uid(), title:title.trim()});
-}
-
-function clearStudents(){
-  state.students = [];
-  state.grades = {};
-}
-function clearTopics(){
-  state.topics = [];
-  state.grades = {};
-}
-
-function updateCounts(){
-  for(const s of state.students){
-    let o=0, sub=0;
-    const g = state.grades[s.id]||{};
-    for(const t of state.topics){
-      const cell = g[t.id];
-      if(!cell) continue;
-      if(typeof cell.oral === 'number') o++;
-      if(typeof cell.submit === 'number') sub++;
-    }
-    s.oralCount = o;
-    s.submitCount = sub;
-  }
-}
-
-// --- Rendering ---
-function render(){
-  ensureGrades();
-  updateCounts();
-
-  document.getElementById('countStudents').textContent = state.students.length;
-  document.getElementById('countTopics').textContent = state.topics.length;
-  renderPresent();
-  renderMatrix();
-  renderSummary();
-}
-
-function renderPresent(){
-  const div = document.getElementById('presentList');
-  const rows = state.students.map(s => `
-    <div class="row" style="padding:6px 10px;border-bottom:1px solid #22304a">
-      <label class="toggle">
-        <input class="present" type="checkbox" data-sid="${s.id}" ${s.present?'checked':''}>
-        <span>${s.name}</span>
-      </label>
-      <span class="muted small">ústne: <b class="k">${s.oralCount}</b> • onepager: <b class="k">${s.submitCount}</b></span>
-      <span class="muted small">naposledy ústne: ${s.lastOral ? new Date(s.lastOral).toLocaleDateString() : '—'}</span>
-      <button data-act="delStudent" data-sid="${s.id}" class="ghost">Zmazať</button>
-    </div>
-  `).join("");
-  div.innerHTML = rows || '<p class="muted small">Zatiaľ žiadni žiaci…</p>';
-
-  div.querySelectorAll('input.present').forEach(el=>{
-    el.addEventListener('change', (e)=>{
-      const s = state.students.find(x=>x.id===el.dataset.sid);
-      if(s){ s.present = el.checked; save(); }
-    });
-  });
-  div.querySelectorAll('button[data-act="delStudent"]').forEach(btn=>{
-    btn.onclick = ()=>{
-      const sid = btn.dataset.sid;
-      state.students = state.students.filter(x=>x.id!==sid);
-      delete state.grades[sid];
-      save();
-    };
-  });
-}
-
-function renderMatrix(){
-  const div = document.getElementById('matrix');
-  if(state.students.length===0 || state.topics.length===0){
-    div.innerHTML = '<p class="muted small">Pridaj žiakov a témy, potom sa zobrazí tabuľka.</p>';
-    return;
-  }
-  const header = ['Žiak','Súhrn'].concat(state.topics.map(t=>t.title));
-  let html = '<table><thead><tr>'+header.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>';
-  for(const s of state.students){
-    let row = `<td class="nowrap"><b>${s.name}</b></td>`;
-    row += `<td class="small muted">OP: <b class="k">${s.submitCount}</b> • Ústne: <b class="k">${s.oralCount}</b></td>`;
-    for(const t of state.topics){
-      const cell = state.grades[s.id][t.id];
-      row += `<td>
-        <div class="row small">
-          <label>OP <input class="inp" data-type="submit" data-sid="${s.id}" data-tid="${t.id}" type="number" min="0" max="100" step="1" value="${cell.submit ?? ''}" style="width:70px"></label>
-          <label>Úst <input class="inp" data-type="oral" data-sid="${s.id}" data-tid="${t.id}" type="number" min="0" max="100" step="1" value="${cell.oral ?? ''}" style="width:70px"></label>
-        </div>
-      </td>`;
-    }
-    html += `<tr>${row}</tr>`;
-  }
-  html += '</tbody></table>';
-  div.innerHTML = html;
-  div.querySelectorAll('input.inp').forEach(inp=>{
-    inp.addEventListener('change', e=>{
-      const sid = inp.dataset.sid, tid = inp.dataset.tid, typ = inp.dataset.type;
-      const val = inp.value==='' ? null : Math.max(0, Math.min(100, parseInt(inp.value,10)));
-      state.grades[sid][tid][typ] = val;
-      // update lastOral timestamp when oral is newly set
-      if(typ==='oral' && val!==null){
-        const st = state.students.find(x=>x.id===sid);
-        st.lastOral = nowISO();
-      }
-      save();
-    });
-  });
-}
-
-function renderSummary(){
-  updateCounts();
-  const sorted = [...state.students].sort((a,b)=> a.oralCount - b.oralCount || (a.lastOral||'').localeCompare(b.lastOral||''));
-  const parts = [`<div class="row">
-    <span class="badge">Najmenej ústnych: <b>${sorted[0]?.name||'—'}</b> (${sorted[0]?.oralCount||0})</span>
-    <span class="badge">Najviac ústnych: <b>${sorted.at(-1)?.name||'—'}</b> (${sorted.at(-1)?.oralCount||0})</span>
-  </div>`];
-  document.getElementById('summary').innerHTML = parts.join("");
-}
-
-// --- Fair suggestion ---
-function suggestNext(k){
-  // consider present students only
-  const present = state.students.filter(s=>s.present);
-  if(present.length===0) return [];
-  // compute minimal oral count among present
-  const minOral = Math.min(...present.map(s=>s.oralCount));
-  // Candidates: those with oralCount == minOral, else +1, etc. until we fill k
-  let pool = [];
-  let current = minOral;
-  while(pool.length < k && current < 999){
-    pool = present.filter(s=>s.oralCount===current);
-    if(pool.length>=k) break;
-    current++;
-  }
-  // Sort pool by lastOral (older first) and random tiebreaker
-  pool.sort((a,b)=> (a.lastOral||'').localeCompare(b.lastOral||'') || Math.random()-0.5);
-  return pool.slice(0, k).map(s=>s.name);
-}
-
-// --- Events ---
-document.getElementById('addStudent').onclick = ()=>{
-  const el = document.getElementById('studentName');
-  if(el.value.trim()){ addStudent(el.value); el.value=''; save(); }
-};
-document.getElementById('studentName').addEventListener('keydown', e=>{
-  if(e.key==='Enter'){ document.getElementById('addStudent').click(); }
-});
-document.getElementById('addTopic').onclick = ()=>{
-  const el = document.getElementById('topicName');
-  if(el.value.trim()){ addTopic(el.value); el.value=''; save(); }
-};
+document.querySelectorAll('.tab[data-mode]').forEach(tab => tab.onclick = ()=>{ state.ui.mode = tab.dataset.mode; save(); });
+document.getElementById('closeDetail').onclick = closeDetail;
+document.getElementById('detailOverlay').addEventListener('click', e => { if(e.target.id === 'detailOverlay') closeDetail(); });
+document.getElementById('addStudent').onclick = ()=>{ const el=document.getElementById('studentName'); if(el.value.trim()){ addStudent(el.value); el.value=''; save(); } };
+document.getElementById('studentName').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('addStudent').click(); });
+document.getElementById('addTopic').onclick = ()=>{ const el=document.getElementById('topicName'); if(el.value.trim()){ addTopic(el.value); el.value=''; save(); } };
+document.getElementById('topicName').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('addTopic').click(); });
 document.getElementById('seedTopics').onclick = ()=>{ seedTopics(); save(); };
-document.getElementById('clearStudents').onclick = ()=>{
-  if(confirm('Naozaj vymazať všetkých žiakov?')){ clearStudents(); save(); }
-};
-document.getElementById('clearTopics').onclick = ()=>{
-  if(confirm('Naozaj vymazať všetky témy?')){ clearTopics(); save(); }
-};
-
-document.getElementById('btnSuggest').onclick = ()=>{
-  const k = Math.max(1, parseInt(document.getElementById('numSuggest').value||'1',10));
-  const names = suggestNext(k);
-  const out = document.getElementById('suggestOut');
-  out.innerHTML = names.length? ('Navrhnutí: <b>'+names.join(', ')+'</b>') : '<span class="muted">Nikto prítomný</span>';
-};
-
-document.getElementById('btnExport').onclick = ()=>{
-  const data = JSON.stringify(state, null, 2);
-  const blob = new Blob([data], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'onepager-tracker-data.json'; a.click();
-  URL.revokeObjectURL(url);
-};
-document.getElementById('fileImport').onchange = (e)=>{
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ()=>{
-    try{
-      const obj = JSON.parse(reader.result);
-      if(obj && obj.students && obj.topics){ state = obj; save(); }
-      else alert('Súbor neobsahuje očakávané dáta.');
-    }catch(err){ alert('Chyba pri čítaní JSON: '+err.message); }
-  };
-  reader.readAsText(file);
-};
-
-document.getElementById('btnReset').onclick = ()=>{
-  if(confirm('Vymazať všetky lokálne dáta?')){
-    localStorage.removeItem(LS_KEY);
-    state = {students:[], topics:[], grades:{}};
-    save();
-  }
-};
-
-// PWA install
-window.addEventListener('beforeinstallprompt', (e)=>{
-  e.preventDefault();
-  deferredPrompt = e;
-  document.getElementById('install').style.display='inline';
-});
-document.getElementById('install').onclick = async ()=>{
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    document.getElementById('install').style.display='none';
-  }
-};
-
-// Init
-load();
-ensureGrades();
-render();
-
-// Register SW
-if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('./service-worker.js');
-  });
-}
+document.getElementById('clearStudents').onclick = ()=>{ if(confirm('Naozaj vymazať všetkých žiakov?')){ clearStudents(); save(); } };
+document.getElementById('clearTopics').onclick = ()=>{ if(confirm('Naozaj vymazať všetky témy?')){ clearTopics(); save(); } };
+document.getElementById('btnSuggest').onclick = ()=>{ const k=Math.max(1, parseInt(document.getElementById('numSuggest').value||'1',10)); const picks=suggestNext(k); document.getElementById('suggestOut').innerHTML = picks.length ? 'Navrhnutí: <b>'+picks.map(p=>escapeHtml(p.name)).join(', ')+'</b>' : '<span class="small muted">Nikto prítomný.</span>'; };
+document.getElementById('btnAssignToday').onclick = ()=>{ const results=assignTopicsToPresent(); document.getElementById('assignOut').innerHTML = results.length ? results.map(r => escapeHtml(r.student) + ' → ' + (r.topic ? '<b>'+escapeHtml(r.topic)+'</b>' : '<i>nič</i>') + ' <span class="small muted">(' + escapeHtml(r.note) + ')</span>').join('<br>') : '<span class="small muted">Nikto prítomný.</span>'; };
+document.getElementById('logStudentFilter').onchange = e=>{ state.ui.logStudentFilter=e.target.value; save(); };
+document.getElementById('logTopicFilter').onchange = e=>{ state.ui.logTopicFilter=e.target.value; save(); };
+document.getElementById('btnExport').onclick = ()=>{ const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='onepager-tracker-data.json'; a.click(); URL.revokeObjectURL(url); };
+document.getElementById('fileImport').onchange = e=>{ const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=()=>{ try{ const obj=JSON.parse(reader.result); state.students=obj.students||[]; state.topics=obj.topics||[]; state.grades=obj.grades||{}; state.logs=obj.logs||[]; if(obj.ui) state.ui={...state.ui,...obj.ui}; ensureGrades(); save(); }catch(err){ alert('Chyba pri importe JSON: '+err.message); } }; reader.readAsText(file); };
+document.getElementById('btnReset').onclick = ()=>{ if(confirm('Vymazať všetky lokálne dáta?')){ localStorage.removeItem(LS_KEY); state={students:[],topics:[],grades:{},logs:[],ui:{mode:'student',detail:{type:null,id:null},logStudentFilter:'all',logTopicFilter:'all'}}; render(); } };
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='inline-flex'; });
+document.getElementById('installBtn').onclick = async ()=>{ if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; document.getElementById('installBtn').style.display='none'; } };
+if('serviceWorker' in navigator){ window.addEventListener('load', ()=> navigator.serviceWorker.register('./service-worker.js')); }
+load(); ensureGrades(); render();
 </script>
 </body>
 </html>
