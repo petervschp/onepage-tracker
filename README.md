@@ -46,3 +46,9 @@ Nahraj obsah repozitára do vetvy `main` a v Settings → Pages nastav deploy z 
 - detail sa otvára v samostatnom paneli (drawer / sheet)
 - detail zoskupuje položky podľa stavu
 - zachované: dochádzka, prideľovanie tém, log zmien
+
+
+## UX v5.1 – zbaľovanie blokov
+- hlavné sekcie sa dajú zrolovať/rozrolovať kliknutím na nadpis
+- v detaile sú zbaliteľné aj skupiny podľa stavu
+- v dochádzke a nastavení triedy sú zbaliteľné aj podsekcie

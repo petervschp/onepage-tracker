@@ -18,12 +18,18 @@
     h1,h2,h3{margin:0} h1{font-size:clamp(22px,4vw,30px)}
     .muted{color:var(--muted)} .small{font-size:12px}
     .top-actions{display:flex;flex-wrap:wrap;gap:8px}
-    .card{background:var(--card);border:1px solid var(--ring);border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.25);padding:14px}
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.25);padding:14px}.collapsible-head{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:transparent;color:var(--fg);border:0;padding:0;cursor:pointer;text-align:left}.chev{transition:transform .2s ease}.collapsed .chev{transform:rotate(-90deg)}.collapsible-body{margin-top:10px}.collapsed .collapsible-body{display:none}.mini-collapsible{border:1px solid var(--ring);border-radius:14px;background:#0b1220;padding:10px}.mini-head{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:transparent;color:var(--fg);border:0;padding:0;cursor:pointer;text-align:left}.mini-body{margin-top:10px}.mini-collapsed .mini-body{display:none}.mini-collapsed .chev{transform:rotate(-90deg)}
     .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
     .grid{display:grid;gap:10px} .grid.kpi{grid-template-columns:repeat(2,1fr)} @media (min-width:760px){.grid.kpi{grid-template-columns:repeat(5,1fr)} .grid.two{grid-template-columns:1fr 1fr}}
     .kpi-card,.list-card,.tile{background:var(--card2);border:1px solid var(--ring);border-radius:16px;padding:12px}
     .kpi-number{font-size:28px;font-weight:800;line-height:1.1}
     .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .section-title{display:grid;gap:4px}
+    .work-card .mini-head{padding:0;background:transparent;border:0;min-height:auto}
+    .work-card .mini-body{margin-top:8px}
+    .work-header{display:flex;align-items:flex-start;gap:10px;width:100%}
+    .work-main{flex:1;background:transparent;border:0;color:var(--fg);padding:0;text-align:left;min-height:auto;display:block}
+    .work-toggle{background:transparent;border:1px solid var(--ring);min-height:auto;padding:8px 10px;align-self:flex-start}
     .tab{background:#0b1220;border:1px solid var(--ring);border-radius:999px;padding:8px 12px;cursor:pointer;color:var(--fg)} .tab.active{background:#172554;border-color:#2563eb}
     .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center} .stack{display:grid;gap:10px}
     .summary-card{display:grid;gap:10px;cursor:pointer} .summary-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -50,7 +56,7 @@
   <header>
     <div>
       <h1>OnePager Tracker</h1>
-      <div class="small muted">Dashboard + pracovné zoznamy + detail panel</div>
+      <div class="small muted">Dashboard + pracovné zoznamy + detail panel + zbaľovanie</div>
     </div>
     <div class="top-actions">
       <button id="btnExport">Export JSON</button>
@@ -63,56 +69,38 @@
     </div>
   </header>
 
-  <section class="card">
-    <div class="section-head"><h2>Prehľad dňa</h2><div class="small muted">To najdôležitejšie na prvej obrazovke</div></div>
-    <div id="dashboardKpis" class="grid kpi"></div>
+  <section class="card collapsible-section" id="secDashboard">
+    <button class="collapsible-head" data-collapse-section="secDashboard"><div class="section-head" style="margin:0;flex:1"><h2>Prehľad dňa</h2><div class="small muted">To najdôležitejšie na prvej obrazovke</div></div><span class="chev">▾</span></button>
+    <div class="collapsible-body"><div id="dashboardKpis" class="grid kpi"></div></div>
   </section>
 
-  <section class="card">
-    <div class="section-head">
-      <h2>Práca</h2>
-      <div class="tabs">
-        <button class="tab active" data-mode="student">Podľa žiaka</button>
-        <button class="tab" data-mode="topic">Podľa témy</button>
-      </div>
-    </div>
-    <div id="workSummary" class="small muted" style="margin-bottom:10px"></div>
-    <div id="workList" class="grid"></div>
-  </section>
-
-  <section class="card">
-    <div class="section-head"><h2>Dochádzka a odpovedanie</h2><div class="small muted">Dnešná operatíva</div></div>
-    <div class="grid two">
-      <div class="tile"><div id="presentList"></div></div>
-      <div class="tile stack">
-        <label class="label"><span>Počet navrhovaných odpovedajúcich</span><input id="numSuggest" type="number" min="1" value="3" inputmode="numeric" pattern="[0-9]*"></label>
-        <div class="row"><button id="btnSuggest">Navrhnúť odpovedajúcich</button><button id="btnAssignToday" class="warn">Prideliť témy prítomným</button></div>
-        <div id="suggestOut" class="small muted"></div>
-        <div id="assignOut" class="small muted"></div>
-      </div>
+  <section class="card collapsible-section" id="secWork">
+    <button class="collapsible-head" data-collapse-section="secWork"><div class="section-head" style="margin:0;flex:1"><div class="section-title"><h2>Práca</h2><div class="small muted">Zoznamy a rýchly vstup do detailu</div></div></div><span class="chev">▾</span></button>
+    <div class="collapsible-body">
+      <div class="tabs" style="margin-bottom:10px"><button class="tab active" data-mode="student">Podľa žiaka</button><button class="tab" data-mode="topic">Podľa témy</button></div>
+      <div id="workSummary" class="small muted" style="margin-bottom:10px"></div><div id="workList" class="grid"></div>
     </div>
   </section>
 
-  <section class="card">
-    <div class="section-head"><h2>Log zmien</h2><div class="small muted">Filtrovanie podľa žiaka a témy</div></div>
-    <div class="grid two" style="margin-bottom:10px"><label class="label"><span>Žiak</span><select id="logStudentFilter"></select></label><label class="label"><span>Téma</span><select id="logTopicFilter"></select></label></div>
-    <div id="logContent"></div>
+  <section class="card collapsible-section" id="secAttendance">
+    <button class="collapsible-head" data-collapse-section="secAttendance"><div class="section-head" style="margin:0;flex:1"><h2>Dochádzka a odpovedanie</h2><div class="small muted">Dnešná operatíva</div></div><span class="chev">▾</span></button>
+    <div class="collapsible-body"><div class="grid two">
+      <div class="tile mini-collapsible" id="subPresent"><button class="mini-head" data-collapse-mini="subPresent"><div><b>Dochádzka</b></div><span class="chev">▾</span></button><div class="mini-body"><div id="presentList"></div></div></div>
+      <div class="tile stack mini-collapsible" id="subActions"><button class="mini-head" data-collapse-mini="subActions"><div><b>Rýchle akcie</b></div><span class="chev">▾</span></button><div class="mini-body"><label class="label"><span>Počet navrhovaných odpovedajúcich</span><input id="numSuggest" type="number" min="1" value="3" inputmode="numeric" pattern="[0-9]*"></label><div class="row"><button id="btnSuggest">Navrhnúť odpovedajúcich</button><button id="btnAssignToday" class="warn">Prideliť témy prítomným</button></div><div id="suggestOut" class="small muted"></div><div id="assignOut" class="small muted"></div></div></div>
+    </div></div>
   </section>
 
-  <section class="card">
-    <div class="section-head"><h2>Nastavenie triedy</h2><div class="small muted">Pridanie žiakov a tém</div></div>
-    <div class="grid two">
-      <div class="tile stack">
-        <div class="row"><input id="studentName" type="text" placeholder="Meno žiaka"><button id="addStudent">Pridať žiaka</button></div>
-        <div id="studentsList"></div>
-        <div class="row"><span class="badge">Žiakov: <span id="countStudents">0</span></span><button id="clearStudents" class="ghost">Vymazať všetkých</button></div>
-      </div>
-      <div class="tile stack">
-        <div class="row"><input id="topicName" type="text" placeholder="Názov témy"><button id="addTopic">Pridať tému</button></div>
-        <div id="topicsList"></div>
-        <div class="row"><span class="badge">Tém: <span id="countTopics">0</span></span><button id="seedTopics" class="ghost">Nahrať 15 tém</button><button id="clearTopics" class="ghost">Vymazať témy</button></div>
-      </div>
-    </div>
+  <section class="card collapsible-section" id="secLog">
+    <button class="collapsible-head" data-collapse-section="secLog"><div class="section-head" style="margin:0;flex:1"><h2>Log zmien</h2><div class="small muted">Filtrovanie podľa žiaka a témy</div></div><span class="chev">▾</span></button>
+    <div class="collapsible-body"><div class="grid two" style="margin-bottom:10px"><label class="label"><span>Žiak</span><select id="logStudentFilter"></select></label><label class="label"><span>Téma</span><select id="logTopicFilter"></select></label></div><div id="logContent"></div></div>
+  </section>
+
+  <section class="card collapsible-section" id="secSetup">
+    <button class="collapsible-head" data-collapse-section="secSetup"><div class="section-head" style="margin:0;flex:1"><h2>Nastavenie triedy</h2><div class="small muted">Pridanie žiakov a tém</div></div><span class="chev">▾</span></button>
+    <div class="collapsible-body"><div class="grid two">
+      <div class="tile stack mini-collapsible" id="subStudents"><button class="mini-head" data-collapse-mini="subStudents"><div><b>Žiaci</b></div><span class="chev">▾</span></button><div class="mini-body"><div class="row"><input id="studentName" type="text" placeholder="Meno žiaka"><button id="addStudent">Pridať žiaka</button></div><div id="studentsList"></div><div class="row"><span class="badge">Žiakov: <span id="countStudents">0</span></span><button id="clearStudents" class="ghost">Vymazať všetkých</button></div></div></div>
+      <div class="tile stack mini-collapsible" id="subTopics"><button class="mini-head" data-collapse-mini="subTopics"><div><b>Témy</b></div><span class="chev">▾</span></button><div class="mini-body"><div class="row"><input id="topicName" type="text" placeholder="Názov témy"><button id="addTopic">Pridať tému</button></div><div id="topicsList"></div><div class="row"><span class="badge">Tém: <span id="countTopics">0</span></span><button id="seedTopics" class="ghost">Nahrať 15 tém</button><button id="clearTopics" class="ghost">Vymazať témy</button></div></div></div>
+    </div></div>
   </section>
 
   <section class="footer"><span class="muted">Posledná zmena: <span id="lastSaved">—</span></span></section>
@@ -134,7 +122,7 @@
 <script>
 const LS_KEY = "onepager-tracker-v4";
 let deferredPrompt = null;
-let state = {students:[],topics:[],grades:{},logs:[],ui:{mode:"student",detail:{type:null,id:null},logStudentFilter:"all",logTopicFilter:"all"}};
+let state = {students:[],topics:[],grades:{},logs:[],ui:{mode:"student",detail:{type:null,id:null},logStudentFilter:"all",logTopicFilter:"all",collapsedSections:{secDashboard:false,secWork:false,secAttendance:false,secLog:true,secSetup:true},collapsedMini:{subPresent:false,subActions:false,subStudents:true,subTopics:true},collapsedDetailGroups:{student:{pending:false,assigned:false,graded:true,done:true,none:true},topic:{pending:false,assigned:false,graded:true,done:true,none:true}},collapsedWorkItems:{student:{},topic:{}}}};
 function uid(){ return Math.random().toString(36).slice(2,10); }
 function nowISO(){ return new Date().toISOString(); }
 function fmtDateTime(iso){ return iso ? new Date(iso).toLocaleString() : "—"; }
@@ -143,7 +131,7 @@ function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;',
 function defaultCell(){ return {submit:null,oral:null,submitUpdatedAt:null,oralUpdatedAt:null,assignedAt:null,submittedAt:null,submitEvaluatedAt:null,oralEvaluatedAt:null}; }
 function deriveStatus(c){ if(c.submittedAt && typeof c.submit==='number' && typeof c.oral==='number') return 'done'; if(c.submittedAt && typeof c.submit==='number') return 'graded'; if(c.submittedAt) return 'pending'; if(c.assignedAt) return 'assigned'; return 'none'; }
 function statusLabel(st){ return {none:'Nepridelená',assigned:'Pridelená',pending:'Čaká na vyhodnotenie',graded:'OP vyhodnotený',done:'Ukončená'}[st] || st; }
-function load(){ const raw = localStorage.getItem(LS_KEY); if(raw){ try{ const parsed = JSON.parse(raw); state = {...state, ...parsed}; state.ui = {...state.ui, ...(parsed.ui||{})}; if(!state.ui.detail) state.ui.detail = {type:null,id:null}; }catch(e){ console.error(e); } } }
+function load(){ const raw = localStorage.getItem(LS_KEY); if(raw){ try{ const parsed = JSON.parse(raw); state = {...state, ...parsed}; state.ui = {...state.ui, ...(parsed.ui||{})}; if(!state.ui.detail) state.ui.detail = {type:null,id:null}; state.ui.collapsedSections = {secDashboard:false,secWork:false,secAttendance:false,secLog:true,secSetup:true, ...(state.ui.collapsedSections||{})}; state.ui.collapsedMini = {subPresent:false,subActions:false,subStudents:true,subTopics:true, ...(state.ui.collapsedMini||{})}; const cdg = state.ui.collapsedDetailGroups || {}; state.ui.collapsedDetailGroups = { student:{pending:false,assigned:false,graded:true,done:true,none:true, ...(cdg.student||{})}, topic:{pending:false,assigned:false,graded:true,done:true,none:true, ...(cdg.topic||{})} }; if(!state.ui.collapsedWorkItems) state.ui.collapsedWorkItems = {student:{},topic:{}}; }catch(e){ console.error(e); } } }
 function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); render(); }
 function ensureGrades(){ for(const s of state.students){ if(!state.grades[s.id]) state.grades[s.id] = {}; for(const t of state.topics){ state.grades[s.id][t.id] = {...defaultCell(), ...(state.grades[s.id][t.id]||{})}; } } }
 function addLog(entry){ state.logs.unshift({...entry, id:uid(), at:entry.at || nowISO()}); }
@@ -166,6 +154,71 @@ function suggestNext(k){ const present = state.students.filter(s=>s.present); re
 function summaryCounts(){ ensureGrades(); updateCounts(); const allCells=[]; state.students.forEach(s=>state.topics.forEach(t=>allCells.push(state.grades[s.id][t.id]))); return {pending:allCells.filter(c=>deriveStatus(c)==='pending').length,assigned:allCells.filter(c=>deriveStatus(c)==='assigned').length,graded:allCells.filter(c=>deriveStatus(c)==='graded').length,done:allCells.filter(c=>deriveStatus(c)==='done').length,present:state.students.filter(s=>s.present).length}; }
 function nextOpenTopicForStudent(sid){ const list = state.topics.filter(t => !state.grades[sid][t.id].submittedAt); return list[0]?.title || '—'; }
 function topicStats(tid){ const cells = state.students.map(s => state.grades[s.id][tid]); return {assigned:cells.filter(c=>deriveStatus(c)==='assigned').length,pending:cells.filter(c=>deriveStatus(c)==='pending').length,graded:cells.filter(c=>deriveStatus(c)==='graded').length,done:cells.filter(c=>deriveStatus(c)==='done').length}; }
+
+function applyCollapseState(){
+  document.querySelectorAll('[data-collapse-section]').forEach(btn => {
+    const id = btn.dataset.collapseSection;
+    const sec = document.getElementById(id);
+    if(sec) sec.classList.toggle('collapsed', !!state.ui.collapsedSections[id]);
+  });
+  document.querySelectorAll('[data-collapse-mini]').forEach(btn => {
+    const id = btn.dataset.collapseMini;
+    const el = document.getElementById(id);
+    if(el) el.classList.toggle('mini-collapsed', !!state.ui.collapsedMini[id]);
+  });
+  document.querySelectorAll('[data-collapse-group]').forEach(btn => {
+    const type = btn.dataset.groupType;
+    const key = btn.dataset.collapseGroup;
+    const wrap = btn.closest('.mini-collapsible');
+    const collapsed = !!(((state.ui.collapsedDetailGroups||{})[type]||{})[key]);
+    if(wrap) wrap.classList.toggle('mini-collapsed', collapsed);
+  });
+  document.querySelectorAll('[data-collapse-work]').forEach(btn => {
+    const mode = btn.dataset.workType;
+    const key = btn.dataset.collapseWork;
+    const wrap = btn.closest('.mini-collapsible');
+    const collapsed = !(((state.ui.collapsedWorkItems||{})[mode]||{})[key] === false);
+    if(wrap) wrap.classList.toggle('mini-collapsed', collapsed);
+  });
+}
+function bindCollapseEvents(){
+  document.querySelectorAll('[data-collapse-section]').forEach(btn => {
+    btn.onclick = (e) => {
+      if(e.target.closest('.tab')) return;
+      const id = btn.dataset.collapseSection;
+      state.ui.collapsedSections[id] = !state.ui.collapsedSections[id];
+      save();
+    };
+  });
+  document.querySelectorAll('[data-collapse-mini]').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.collapseMini;
+      state.ui.collapsedMini[id] = !state.ui.collapsedMini[id];
+      save();
+    };
+  });
+  document.querySelectorAll('[data-collapse-group]').forEach(btn => {
+    btn.onclick = () => {
+      const type = btn.dataset.groupType;
+      const key = btn.dataset.collapseGroup;
+      if(!state.ui.collapsedDetailGroups[type]) state.ui.collapsedDetailGroups[type] = {};
+      state.ui.collapsedDetailGroups[type][key] = !state.ui.collapsedDetailGroups[type][key];
+      save();
+      renderDetail();
+    };
+  });
+  document.querySelectorAll('[data-collapse-work]').forEach(btn => {
+    btn.onclick = () => {
+      const mode = btn.dataset.workType;
+      const key = btn.dataset.collapseWork;
+      if(!state.ui.collapsedWorkItems) state.ui.collapsedWorkItems = {student:{},topic:{}};
+      if(!state.ui.collapsedWorkItems[mode]) state.ui.collapsedWorkItems[mode] = {};
+      const currentlyCollapsed = !((state.ui.collapsedWorkItems[mode]||{})[key] === false);
+      state.ui.collapsedWorkItems[mode][key] = currentlyCollapsed;
+      save();
+    };
+  });
+}
 function openDetail(type, id){ state.ui.detail = {type,id}; renderDetail(); document.getElementById('detailOverlay').classList.add('open'); }
 function closeDetail(){ document.getElementById('detailOverlay').classList.remove('open'); }
 function groupEntriesByStatus(entries){ const groups = {pending:[], assigned:[], graded:[], done:[], none:[]}; entries.forEach(e => groups[e.status].push(e)); return groups; }
@@ -178,7 +231,7 @@ function renderDetail(){ ensureGrades(); updateCounts(); const d = state.ui.deta
     actions.innerHTML = `<span class="badge">Pridelené: ${s.assignedCount||0}</span><span class="badge">Čaká: ${s.pendingCount||0}</span><span class="badge">Ukončené: ${s.doneCount||0}</span><button class="warn" id="assignNextForStudent">Prideliť ďalšiu tému</button>`;
     const entries = state.topics.map(t => { const cell = state.grades[s.id][t.id]; return {sid:s.id, tid:t.id, topicTitle:t.title, cell, status:deriveStatus(cell)}; });
     const groups = groupEntriesByStatus(entries);
-    body.innerHTML = ['pending','assigned','graded','done','none'].map(key => groups[key].length ? `<div class="group"><h3>${statusLabel(key)}</h3>${groups[key].map(e => renderEntryCard(e, 'student')).join('')}</div>` : '').join('');
+    body.innerHTML = ['pending','assigned','graded','done','none'].map(key => groups[key].length ? `<div class="group mini-collapsible ${state.ui.collapsedDetailGroups?.student?.[key] ? 'mini-collapsed' : ''}"><button class="mini-head" data-collapse-group="${key}" data-group-type="student"><div><b>${statusLabel(key)}</b></div><span class="chev">▾</span></button><div class="mini-body">${groups[key].map(e => renderEntryCard(e, 'student')).join('')}</div></div>` : '').join('');
     document.getElementById('assignNextForStudent').onclick = ()=>{ const candidates = availableTopicsForStudent(s.id); if(candidates.length){ assignTopic(s.id, shuffle(candidates)[0].id); save(); renderDetail(); } };
   } else {
     const t = state.topics.find(x=>x.id===d.id); if(!t){ closeDetail(); return; }
@@ -186,19 +239,21 @@ function renderDetail(){ ensureGrades(); updateCounts(); const d = state.ui.deta
     actions.innerHTML = `<span class="badge">Pridelené: ${stats.assigned}</span><span class="badge">Čaká: ${stats.pending}</span><span class="badge">Ukončené: ${stats.done}</span>`;
     const entries = state.students.map(s => { const cell = state.grades[s.id][t.id]; return {sid:s.id, tid:t.id, studentName:s.name, cell, status:deriveStatus(cell)}; });
     const groups = groupEntriesByStatus(entries);
-    body.innerHTML = ['pending','assigned','graded','done','none'].map(key => groups[key].length ? `<div class="group"><h3>${statusLabel(key)}</h3>${groups[key].map(e => renderEntryCard(e, 'topic')).join('')}</div>` : '').join('');
+    body.innerHTML = ['pending','assigned','graded','done','none'].map(key => groups[key].length ? `<div class="group mini-collapsible ${state.ui.collapsedDetailGroups?.topic?.[key] ? 'mini-collapsed' : ''}"><button class="mini-head" data-collapse-group="${key}" data-group-type="topic"><div><b>${statusLabel(key)}</b></div><span class="chev">▾</span></button><div class="mini-body">${groups[key].map(e => renderEntryCard(e, 'topic')).join('')}</div></div>` : '').join('');
   }
   bindDetailEvents();
+  applyCollapseState();
+  bindCollapseEvents();
 }
 function renderDashboard(){ const c = summaryCounts(); const kpis = [['Čaká na vyhodnotenie', c.pending],['Dnes pridelené / aktívne', c.assigned],['OP vyhodnotený', c.graded],['Ukončené', c.done],['Prítomní dnes', c.present]]; document.getElementById('dashboardKpis').innerHTML = kpis.map(([label,val]) => `<div class="kpi-card"><div class="small muted">${label}</div><div class="kpi-number">${val}</div></div>`).join(''); }
-function renderWork(){ const mode = state.ui.mode; document.querySelectorAll('.tab[data-mode]').forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode)); const list = document.getElementById('workList'); if(mode === 'student'){ document.getElementById('workSummary').textContent = 'Zoznam žiakov. Otvor detail a pracuj po skupinách podľa stavu tém.'; list.innerHTML = state.students.map(s => `<div class="summary-card list-card" data-open-detail data-type="student" data-id="${s.id}"><div class="summary-head"><div><div><b>${escapeHtml(s.name)}</b></div><div class="small muted">Najbližšia otvorená téma: ${escapeHtml(nextOpenTopicForStudent(s.id))}</div></div><span class="badge">${s.present ? 'Prítomný' : 'Neprítomný'}</span></div><div class="badges"><span class="badge">Pridelené: ${s.assignedCount||0}</span><span class="badge">Čaká: ${s.pendingCount||0}</span><span class="badge">Ukončené: ${s.doneCount||0}</span><span class="badge">Ústne: ${s.oralCount||0}</span></div></div>`).join(''); } else { document.getElementById('workSummary').textContent = 'Zoznam tém. Otvor detail a pracuj po skupinách podľa stavu žiakov.'; list.innerHTML = state.topics.map(t => { const st = topicStats(t.id); return `<div class="summary-card list-card" data-open-detail data-type="topic" data-id="${t.id}"><div class="summary-head"><div><div><b>${escapeHtml(t.title)}</b></div><div class="small muted">Prehľad stavu naprieč triedou</div></div></div><div class="badges"><span class="badge">Pridelené: ${st.assigned}</span><span class="badge">Čaká: ${st.pending}</span><span class="badge">OP vyhodnotený: ${st.graded}</span><span class="badge">Ukončené: ${st.done}</span></div></div>`; }).join(''); } document.querySelectorAll('[data-open-detail]').forEach(btn => btn.onclick = ()=> openDetail(btn.dataset.type, btn.dataset.id)); }
+function renderWork(){ const mode = state.ui.mode; document.querySelectorAll('.tab[data-mode]').forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode)); const list = document.getElementById('workList'); if(mode === 'student'){ document.getElementById('workSummary').textContent = 'Klik na meno otvorí panel na známky. Šípka len zbalí alebo rozbalí kartu.'; list.innerHTML = state.students.map(s => `<div class="tile mini-collapsible work-card"><div class="work-header"><button class="work-main" data-open-detail data-type="student" data-id="${s.id}"><div class="summary-head"><div><div><b>${escapeHtml(s.name)}</b></div><div class="small muted">Najbližšia otvorená téma: ${escapeHtml(nextOpenTopicForStudent(s.id))}</div></div><span class="badge">${s.present ? 'Prítomný' : 'Neprítomný'}</span></div><div class="badges" style="margin-top:8px"><span class="badge">Pridelené: ${s.assignedCount||0}</span><span class="badge">Čaká: ${s.pendingCount||0}</span><span class="badge">Ukončené: ${s.doneCount||0}</span><span class="badge">Ústne: ${s.oralCount||0}</span></div></button><button class="work-toggle ghost" data-collapse-work="${s.id}" data-work-type="student" aria-label="Zbaliť alebo rozbaliť kartu"><span class="chev">▾</span></button></div><div class="mini-body"><div class="row"><button data-open-detail data-type="student" data-id="${s.id}">Otvoriť detail</button><button class="warn" data-quick-assign-student="${s.id}">Prideliť ďalšiu tému</button></div></div></div>`).join(''); } else { document.getElementById('workSummary').textContent = 'Klik na názov témy otvorí panel na známky. Šípka len zbalí alebo rozbalí kartu.'; list.innerHTML = state.topics.map(t => { const st = topicStats(t.id); return `<div class="tile mini-collapsible work-card"><div class="work-header"><button class="work-main" data-open-detail data-type="topic" data-id="${t.id}"><div class="summary-head"><div><div><b>${escapeHtml(t.title)}</b></div><div class="small muted">Prehľad stavu naprieč triedou</div></div></div><div class="badges" style="margin-top:8px"><span class="badge">Pridelené: ${st.assigned}</span><span class="badge">Čaká: ${st.pending}</span><span class="badge">OP vyhodnotený: ${st.graded}</span><span class="badge">Ukončené: ${st.done}</span></div></button><button class="work-toggle ghost" data-collapse-work="${t.id}" data-work-type="topic" aria-label="Zbaliť alebo rozbaliť kartu"><span class="chev">▾</span></button></div><div class="mini-body"><div class="row"><button data-open-detail data-type="topic" data-id="${t.id}">Otvoriť detail</button></div></div></div>`; }).join(''); } document.querySelectorAll('[data-open-detail]').forEach(btn => btn.onclick = (e)=>{ e.stopPropagation(); openDetail(btn.dataset.type, btn.dataset.id); }); document.querySelectorAll('[data-quick-assign-student]').forEach(btn => btn.onclick = (e)=>{ e.stopPropagation(); const sid = btn.dataset.quickAssignStudent; const candidates = availableTopicsForStudent(sid); if(candidates.length){ assignTopic(sid, shuffle(candidates)[0].id); save(); } }); }
 function renderAttendance(){ const box = document.getElementById('presentList'); if(!state.students.length){ box.innerHTML = '<div class="muted small">Najprv pridaj žiakov.</div>'; return; } box.innerHTML = state.students.map(s => `<div class="attendance-row"><label class="row" style="flex:1"><input type="checkbox" ${s.present ? 'checked' : ''} data-present="${s.id}"><span><b>${escapeHtml(s.name)}</b></span></label><span class="badge">Čaká: ${s.pendingCount||0}</span><span class="badge">Ústne: ${s.oralCount||0}</span></div>`).join(''); box.querySelectorAll('[data-present]').forEach(el => el.onchange = ()=>{ const s = state.students.find(x=>x.id===el.dataset.present); if(s){ s.present = el.checked; save(); }}); }
 function renderLogFilters(){ document.getElementById('logStudentFilter').innerHTML = '<option value="all">Všetci žiaci</option>' + state.students.map(s=>`<option value="${s.id}">${escapeHtml(s.name)}</option>`).join(''); document.getElementById('logTopicFilter').innerHTML = '<option value="all">Všetky témy</option>' + state.topics.map(t=>`<option value="${t.id}">${escapeHtml(t.title)}</option>`).join(''); document.getElementById('logStudentFilter').value = state.ui.logStudentFilter || 'all'; document.getElementById('logTopicFilter').value = state.ui.logTopicFilter || 'all'; }
 function renderLogs(){ const box = document.getElementById('logContent'); let logs = [...state.logs]; if(state.ui.logStudentFilter !== 'all') logs = logs.filter(l => l.studentId === state.ui.logStudentFilter); if(state.ui.logTopicFilter !== 'all') logs = logs.filter(l => l.topicId === state.ui.logTopicFilter); if(!logs.length){ box.innerHTML = '<div class="muted small">Zatiaľ žiadne zaznamenané zmeny.</div>'; return; } const groups = {}; logs.forEach(l => { const d = fmtDate(l.at); if(!groups[d]) groups[d]=[]; groups[d].push(l); }); box.innerHTML = Object.entries(groups).map(([date,items]) => `<div class="log-day"><h3>${escapeHtml(date)}</h3>${items.map(l => `<div class="log-item"><div><b>${escapeHtml(studentName(l.studentId))}</b> • ${escapeHtml(topicTitle(l.topicId))}</div><div class="small muted">${escapeHtml(l.detail || l.type || '')}</div><div class="small muted">${fmtDateTime(l.at)}</div></div>`).join('')}</div>`).join(''); }
 function renderSetup(){ document.getElementById('countStudents').textContent = state.students.length; document.getElementById('countTopics').textContent = state.topics.length; document.getElementById('studentsList').innerHTML = state.students.length ? state.students.map(s => `<div class="setup-row"><div><b>${escapeHtml(s.name)}</b></div><button class="ghost" data-del-student="${s.id}">Zmazať</button></div>`).join('') : '<div class="muted small">Zatiaľ žiadni žiaci.</div>'; document.getElementById('topicsList').innerHTML = state.topics.length ? state.topics.map(t => `<div class="setup-row"><div><b>${escapeHtml(t.title)}</b></div><button class="ghost" data-del-topic="${t.id}">Zmazať</button></div>`).join('') : '<div class="muted small">Zatiaľ žiadne témy.</div>'; document.querySelectorAll('[data-del-student]').forEach(btn => btn.onclick = ()=>{ const sid = btn.dataset.delStudent; state.students = state.students.filter(s=>s.id!==sid); delete state.grades[sid]; state.logs = state.logs.filter(l=>l.studentId!==sid); save(); }); document.querySelectorAll('[data-del-topic]').forEach(btn => btn.onclick = ()=>{ const tid = btn.dataset.delTopic; state.topics = state.topics.filter(t=>t.id!==tid); Object.keys(state.grades).forEach(sid => delete state.grades[sid][tid]); state.logs = state.logs.filter(l=>l.topicId!==tid); save(); }); }
-function render(){ ensureGrades(); updateCounts(); renderDashboard(); renderWork(); renderAttendance(); renderLogFilters(); renderLogs(); renderSetup(); renderDetail(); document.getElementById('lastSaved').textContent = localStorage.getItem(LS_KEY) ? new Date().toLocaleString() : '—'; }
+function render(){ ensureGrades(); updateCounts(); renderDashboard(); renderWork(); renderAttendance(); renderLogFilters(); renderLogs(); renderSetup(); renderDetail(); applyCollapseState(); bindCollapseEvents(); document.getElementById('lastSaved').textContent = localStorage.getItem(LS_KEY) ? new Date().toLocaleString() : '—'; }
 
-document.querySelectorAll('.tab[data-mode]').forEach(tab => tab.onclick = ()=>{ state.ui.mode = tab.dataset.mode; save(); });
+document.querySelectorAll('.tab[data-mode]').forEach(tab => tab.onclick = (e)=>{ e.stopPropagation(); state.ui.mode = tab.dataset.mode; save(); });
 document.getElementById('closeDetail').onclick = closeDetail;
 document.getElementById('detailOverlay').addEventListener('click', e => { if(e.target.id === 'detailOverlay') closeDetail(); });
 document.getElementById('addStudent').onclick = ()=>{ const el=document.getElementById('studentName'); if(el.value.trim()){ addStudent(el.value); el.value=''; save(); } };
@@ -214,7 +269,8 @@ document.getElementById('logStudentFilter').onchange = e=>{ state.ui.logStudentF
 document.getElementById('logTopicFilter').onchange = e=>{ state.ui.logTopicFilter=e.target.value; save(); };
 document.getElementById('btnExport').onclick = ()=>{ const blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='onepager-tracker-data.json'; a.click(); URL.revokeObjectURL(url); };
 document.getElementById('fileImport').onchange = e=>{ const file=e.target.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=()=>{ try{ const obj=JSON.parse(reader.result); state.students=obj.students||[]; state.topics=obj.topics||[]; state.grades=obj.grades||{}; state.logs=obj.logs||[]; if(obj.ui) state.ui={...state.ui,...obj.ui}; ensureGrades(); save(); }catch(err){ alert('Chyba pri importe JSON: '+err.message); } }; reader.readAsText(file); };
-document.getElementById('btnReset').onclick = ()=>{ if(confirm('Vymazať všetky lokálne dáta?')){ localStorage.removeItem(LS_KEY); state={students:[],topics:[],grades:{},logs:[],ui:{mode:'student',detail:{type:null,id:null},logStudentFilter:'all',logTopicFilter:'all'}}; render(); } };
+document.getElementById('btnReset').onclick = ()=>{ if(confirm('Vymazať všetky lokálne dáta?')){ localStorage.removeItem(LS_KEY); state={students:[],topics:[],grades:{},logs:[],ui:{mode:'student',detail:{type:null,id:null},logStudentFilter:'all',logTopicFilter:'all',collapsedSections:{secDashboard:false,secWork:false,secAttendance:false,secLog:true,secSetup:true},collapsedMini:{subPresent:false,subActions:false,subStudents:true,subTopics:true},collapsedDetailGroups:{student:{pending:false,assigned:false,graded:true,done:true,none:true},topic:{pending:false,assigned:false,graded:true,done:true,none:true}},collapsedWorkItems:{student:{},topic:{}}}}; render(); } };
+
 window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='inline-flex'; });
 document.getElementById('installBtn').onclick = async ()=>{ if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; document.getElementById('installBtn').style.display='none'; } };
 if('serviceWorker' in navigator){ window.addEventListener('load', ()=> navigator.serviceWorker.register('./service-worker.js')); }
